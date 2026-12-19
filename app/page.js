@@ -1,18 +1,13 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 
-function VerificationContent() {
-  const searchParams = useSearchParams();
-
-  const [afficherFormulaire, setAfficherFormulaire] = useState(
-    () => Boolean(searchParams.get("numero") && searchParams.get("date"))
-  );
+export default function HomePage() {
+  const [afficherFormulaire, setAfficherFormulaire] = useState(false);
   const [afficherRecap, setAfficherRecap] = useState(false);
-  const [numero, setNumero] = useState(() => searchParams.get("numero") || "");
-  const [dateSession, setDateSession] = useState(() => searchParams.get("date") || "");
+  const [numero, setNumero] = useState("");
+  const [dateSession, setDateSession] = useState("");
   const [resultat, setResultat] = useState(null);
   const [erreur, setErreur] = useState("");
   const [loading, setLoading] = useState(false);
@@ -41,53 +36,13 @@ function VerificationContent() {
     }
   };
 
-  useEffect(() => {
-    const numUrl = searchParams.get("numero");
-    const dateUrl = searchParams.get("date");
-    if (!numUrl || !dateUrl) return;
-
-    let annule = false;
-
-    const chargerDepuisUrl = async () => {
-      try {
-        const res = await fetch(
-          `/api/verifier?numero=${encodeURIComponent(numUrl)}&date=${encodeURIComponent(dateUrl)}`
-        );
-        const data = await res.json();
-        if (annule) return;
-
-        if (!res.ok) {
-          setErreur(data.message || "Introuvable.");
-          setResultat(null);
-        } else {
-          setResultat(data);
-          setErreur("");
-        }
-      } catch {
-        if (!annule) {
-          setErreur("Erreur de connexion au serveur.");
-        }
-      }
-    };
-
-    chargerDepuisUrl();
-
-    return () => {
-      annule = true;
-    };
-  }, [searchParams]);
-
   const handleSubmit = (e) => {
     e.preventDefault();
     rechercher(numero, dateSession);
   };
 
   const qrUrl =
-    resultat && typeof window !== "undefined"
-      ? `${window.location.origin}/?numero=${encodeURIComponent(
-          resultat.numeroAttestation
-        )}&date=${encodeURIComponent(resultat.dateSession)}`
-      : "";
+    typeof window !== "undefined" ? `${window.location.origin}/` : "";
 
   const formaterDate = (isoDate) => {
     if (!isoDate) return "";
@@ -150,8 +105,8 @@ function VerificationContent() {
           <div className="bg-[#f5ebd1] border border-[#e3d2a6] rounded-md p-4 text-sm text-gray-800">
             <p className="font-bold uppercase mb-2">Attention, très important :</p>
             <p>
-              Veuillez vérifier que l&apos;URL sur laquelle mène le QR Code correspond bien https://verif-attestation.vercel.app/ 
-              
+              Veuillez vérifier que l&apos;URL sur laquelle mène le QR Code correspond bien au
+              domaine officiel de votre application.
             </p>
           </div>
 
@@ -286,7 +241,7 @@ function VerificationContent() {
                 </div>
               )}
 
-              {/* 4. Code QR en bas (sans URL affichée) */}
+              {/* 4. Code QR en bas (pointe uniquement vers la première page) */}
               <div className="flex flex-col items-center pt-4 border-t border-gray-200">
                 <div className="bg-white p-3 border border-gray-200 rounded-md shadow-sm">
                   <QRCodeSVG value={qrUrl} size={140} />
@@ -477,13 +432,5 @@ function VerificationContent() {
         </div>
       </div>
     </main>
-  );
-}
-
-export default function HomePage() {
-  return (
-    <Suspense fallback={<div className="p-8 text-center">Chargement...</div>}>
-      <VerificationContent />
-    </Suspense>
   );
 }
