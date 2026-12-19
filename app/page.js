@@ -105,8 +105,8 @@ export default function HomePage() {
           <div className="bg-[#f5ebd1] border border-[#e3d2a6] rounded-md p-4 text-sm text-gray-800">
             <p className="font-bold uppercase mb-2">Attention, très important :</p>
             <p>
-              Veuillez vérifier que l&apos;URL sur laquelle mène le QR Code correspond bien au
-              domaine officiel de votre application.
+              Veuillez vérifier que l&apos;URL sur laquelle mène le QR Code correspond bien https://verif-attestation.vercel.app/
+             
             </p>
           </div>
 
@@ -132,7 +132,7 @@ export default function HomePage() {
               className="space-y-4 pt-4 border-t border-gray-200"
             >
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-800 mb-1">
                   Numéro d&apos;attestation
                 </label>
                 <input
@@ -141,12 +141,12 @@ export default function HomePage() {
                   value={numero}
                   onChange={(e) => setNumero(e.target.value)}
                   placeholder="Ex : 3000102"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1b4f9c]"
+                  className="w-full px-3 py-2 bg-white text-black placeholder:text-gray-500 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1b4f9c]"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-800 mb-1">
                   Date de session
                 </label>
                 <input
@@ -154,7 +154,7 @@ export default function HomePage() {
                   required
                   value={dateSession}
                   onChange={(e) => setDateSession(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1b4f9c]"
+                  className="w-full px-3 py-2 bg-white text-black border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1b4f9c]"
                 />
               </div>
 
