@@ -150,8 +150,8 @@ function VerificationContent() {
           <div className="bg-[#f5ebd1] border border-[#e3d2a6] rounded-md p-4 text-sm text-gray-800">
             <p className="font-bold uppercase mb-2">Attention, très important :</p>
             <p>
-              Veuillez vérifier que l&apos;URL sur laquelle mène le QR Code correspond bien au
-              domaine officiel de votre application.
+              Veuillez vérifier que l&apos;URL sur laquelle mène le QR Code correspond bien https://verif-attestation.vercel.app/ 
+              
             </p>
           </div>
 
