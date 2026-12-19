@@ -339,36 +339,36 @@ export default function HomePage() {
                       <div className="space-y-3 overflow-x-auto">
                         {/* Tableau 1 : QCM */}
                         {resultat.epreuvesQCM && (
-                          <table className="w-full text-xs border-collapse border border-gray-400">
-                            <thead>
-                              <tr>
-                                <th className="border border-gray-400 px-2 py-1.5 text-center font-medium">
-                                  Épreuves QCM
-                                </th>
-                                <th className="border border-gray-400 px-2 py-1.5 text-center font-medium w-16">
-                                  Score /699
-                                </th>
-                                <th className="border border-gray-400 px-2 py-1.5 text-center font-medium w-16">
-                                  Niveau
-                                </th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {resultat.epreuvesQCM.map((item, idx) => (
-                                <tr key={idx}>
-                                  <td className="border border-gray-400 px-2 py-1.5 text-center">
-                                    {item.nom}
-                                  </td>
-                                  <td className="border border-gray-400 px-2 py-1.5 text-center font-medium">
-                                    {item.score}
-                                  </td>
-                                  <td className="border border-gray-400 px-2 py-1.5 text-center font-bold">
-                                    {item.niveau}
-                                  </td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
+                          <table className="w-full text-xs sm:text-sm border-collapse border border-gray-300 bg-white text-gray-900">
+  <thead>
+    <tr className="bg-gray-100 text-gray-900">
+      <th className="border border-gray-300 px-2.5 sm:px-3 py-2 text-left">
+        Épreuve QCM
+      </th>
+      <th className="border border-gray-300 px-2.5 sm:px-3 py-2 text-center">
+        Score/Note
+      </th>
+      <th className="border border-gray-300 px-2.5 sm:px-3 py-2 text-center">
+        Niveau CECRL
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {toutesEpreuves.map((item, idx) => (
+      <tr key={idx} className="even:bg-gray-50">
+        <td className="border border-gray-300 px-2.5 sm:px-3 py-2 text-gray-900">
+          {item.nom}
+        </td>
+        <td className="border border-gray-300 px-2.5 sm:px-3 py-2 text-center font-semibold text-gray-900">
+          {item.scoreAffiche}
+        </td>
+        <td className="border border-gray-300 px-2.5 sm:px-3 py-2 text-center font-bold text-[#1b4f9c]">
+          {item.niveau}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
                         )}
 
                         {/* Tableau 2 : Expression */}
